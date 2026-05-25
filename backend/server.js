@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
+import habitRoutes from "./routes/habits.js";
 // import cookieParser from "cookie-parser";
 //when default export is used, we can import with any name, but when named export is used, we have to import with the same name as exported
 import authRoutes from "./routes/auth.js";
@@ -41,6 +42,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/habits", habitRoutes);
 
 // Error Handling (must be last)
 app.use(notFound);
